@@ -73,3 +73,57 @@ SELECT
 FROM
   users;
 ```
+# WHERE clause
+In order to keep learning about CRUD operations in SQL, we need to learn how to make the instructions we send to the database more specific. SQL accepts a `WHERE` statement within a query that allows us to be very specific with our instructions.
+
+If we were unable to specify the record we wanted to `READ`, `UPDATE`, or `DELETE` making queries to a database would be frustrating & very inefficient.
+
+## Using a WHERE clause
+
+Saw we had _over_ 9000 records in our `users` table. We often want to look at specific user data within that table without retrieving _all_ the other records in the table. We can use a `SELECT` statement followed by a `WHERE` clause to specify which records to retrieve. The `SELECT` statement stays the same, we just _add_ the `WHERE` clause to the end of the `SELECT`
+```sql
+SELECT
+  name
+FROM
+  users
+WHERE
+  power_level >= 9000;
+```
+### Assignment
+```sql
+SELECT
+  username
+FROM
+  users
+WHERE
+  is_admin = true;
+```
+# Finding NULL values
+You can use a `WHERE` clause to filter values by whether or not they're `NULL`.
+## IS NULL
+```sql
+SELECT
+  name
+FROM
+  users
+WHERE
+  first_name IS NULL;
+```
+## IS NOT NULL
+```sql
+SELECT
+  name
+FROM
+  users
+WHERE
+  first_name IS NOT NULL;
+```
+### Assignment
+```sql
+SELECT
+  *
+FROM
+  transactions
+WHERE
+  sender_id IS NOT NULL;
+```
