@@ -145,3 +145,44 @@ WHERE
   id = 2;
 ```
 # Danger of deleting data
+Deleting data can be a dangerous operation. Once removed, data can be really hard if not _impossible_ to restore! Let's talk about a couple of common ways back-end engineers protect against losing valuable customer data.
+
+[!Video](https://storage.googleapis.com/qvault-webapp-dynamic-assets/lesson_videos/backing-up-dbs-1920x1080.mp4)
+
+>[!TIP]
+> When writing a manual `DELETE`, first run a `SELECT` with the same `WHERE` clause to preview the affected rows.
+
+## Strategy 1 - Backups
+If you're using a cloud-service like GCP's Cloud SQL or AWS's RDS you should _always_ turn on automated backups. They take an automatic snapshot of your entire database on some interval, and keep it around for some length of time.
+
+**You should have a backup strategy for production databases.**
+
+## Strategy 2 - Soft Deletes
+A "soft delete" is when you don't _actually_ delete data from your database, but instead just "mark" the data as deleted. For example, you might set a `deleted_at` date on the row you want to delete. Then, in your queries you ignore anything that has a `deleted_at` date set. The idea is that this allows your application to behave as if it's deleting data, but you can always go back and restore any data that's been removed.
+
+You should probably only soft-delete if you have a specific reason to do so. Automated backups should be "good enough" for most applications that are just interested in protecting against developer mistakes.
+
+# Update Query in SQL
+Whenever you update your profile picture or change your password online, you are changing the data in a field on a table in a database! Imagine if every time you accidentally messed up a tweet on Twitter, you had to delete the entire tweet & post a new one instead of just editing it...
+
+## Update Statement
+The `UPDATE` statement in SQL allows us to update the fields of a record. We can even update many records depending on how we write the statement.
+
+An `UPDATE` statement specifies the table that needs to be updated, followed by the fields & their new values by using the `SET` keyword. Lastly a `WHERE` clause indicates the record(s) to update.
+```sql
+UPDATE employess
+SET
+ job_title = `Backend Engineer`,
+ salary = 150000
+WHERE
+ id = 251;
+```
+### Assignment
+`UPDATE` Lane's record so `is_admin` is `true`!
+```sql
+UPDATE users
+SET
+  is_admin = true
+WHERE
+  name = 'Lane';
+```
