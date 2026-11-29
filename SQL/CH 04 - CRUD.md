@@ -226,3 +226,19 @@ db.Exec("INSERT INTO users (id, name, is_admin) VALUES (?, ?, ?);",
 That depends: An ORM typically _trades control for simplicity_.
 
 Using straight SQL you can take full advantage of the power of the SQL language. Using an ORM, you're limited by whatever functionality the ORM has. If you run into issues with a specific query, it can be harder to debug with an ORM because you have to dig through the framework's code & documentation to figure out how the underlying queries are being generated.
+
+### Query Practice
+```sql
+SELECT  
+  COUNT(*)
+FROM users
+WHERE
+  country_code = 'US';
+```
+```sql
+UPDATE users 
+SET
+  country_code = 'US'
+WHERE 
+  country_code = 'USA';
+```
