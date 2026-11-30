@@ -65,3 +65,94 @@ SELECT
 FROM
   transactions;
 ```
+# Between
+We can check if the values are `between` two numbers using the `WHERE` clause in an intuitive way! The `WHERE` clause doesn't always have to be used to specify specific IDs or values. We can also use it to help narrow down our result set. 
+```sql
+SELECT
+  employee_name
+  salary
+FROM
+  employees
+WHERE
+  salary BETWEEN 30000 and 60000;
+```
+This query returns all the employees `name` & `salary` fields for any rows where the `salary` is `BETWEEN` 30,000 and 60,000 inclusively! We can also query results that are `NOT BETWEEN` two specified values.
+```sql
+SELECT
+  product_name,
+  quantity
+FROM
+  products
+WHERE
+  quantity NOT BETWEEN 20 AND 100;
+```
+This query returns all the product names and quantities where the quantity was not between `20` and `100`. We can use conditionals to make the results of our query as specific as we need them to be.
+### Assignment
+Return the `name` and `age` fields of all users `BETWEEN` 18 & 30
+```sql
+SELECT
+  name,
+  age
+FROM
+  users
+WHERE
+  age BETWEEN 18 and 30;
+```
+# Distinct
+Sometimes we want to retrieve records from a table without getting back any duplicates.
+
+For example, we may want to know all the different companies our employees have worked at previously, but we don't want to see the same company multiple times in the report.
+
+## SELECT DISTINCT
+SQL offers us the `DISTINCT` keyword that removes duplicate records from the resulting query.
+```sql
+SELECT DISTINCT
+  previous_company
+FROM
+  employees;
+```
+This only returns one row for each unique `previous_company` value.
+### Assignment
+Run a `DISTINCT` query to get all the unique `country_code`s.
+```sql
+SELECT DISTINCT
+  country_code
+FROM
+  users;
+```
+# Logical Operators - AND
+We often need to use _multiple_ conditions to retrieve the exact information we want. We can begin to structure much more complex queries by using multiple conditions together to narrow down the search results of our query.
+
+The logical `AND` operator can be used to narrow down our result sets even more!
+```sql
+SELECT
+  product_name,
+  quantity,
+  shipment_status
+FROM
+  products
+WHERE
+  shipment_status = 'pending'
+  AND quantity BETWEEN 0 and 10;
+```
+This only retrieves records where _both_ the `shipment_status` is "pending" _AND_ the `quantity` is between `0` and `10`.
+
+## Comparison Operators
+All of the following operators are supported in SQL. The `=` is the one to look out for. It's not `==` like in many other languages.
+  * `=`
+  * `<`
+  * `>`
+  * `<=`
+  * `>=`
+  * `<>` or `!=`
+
+### Assignment
+Retrieve all columns from all users in `CA` & under `18`
+```sql
+SELECT
+  *
+FROM
+  users
+WHERE
+  country_code = 'CA' AND age < 18;
+```
