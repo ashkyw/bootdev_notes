@@ -156,3 +156,39 @@ FROM
 WHERE
   country_code = 'CA' AND age < 18;
 ```
+# OR
+Hey, look. SQL has all logic checks!
+```sql
+SELECT
+  product_name,
+  quantity,
+  shipment_status
+FROM
+  products
+WHERE
+  shipment_status = 'out of stock'
+  OR quantity BETWEEN 10 and 100;
+```
+This query retrieves records where _either_ the `shipment_status` condition _or_ the `quantity` condition is met.
+
+## Order of Operations
+You can group logical operations with parentheses to specify the [order of operations](https://www.mathsisfun.com/operation-order-pemdas.html)
+```sql
+(
+  this
+  AND that
+)
+OR something_else
+```
+### Assignment
+Count the users from `US` or `CA` under `18`, Alias the count as junior_count
+```sql
+SELECT
+  *
+FROM
+  users
+WHERE
+  (country_code = 'US' or country_code = 'CA')
+  AND
+    age < 18;
+```
