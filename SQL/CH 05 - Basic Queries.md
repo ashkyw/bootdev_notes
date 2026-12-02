@@ -194,3 +194,39 @@ WHERE
   )
   AND age < 18;
 ```
+# In
+Another variation to the `WHERE` clause we can use is the `IN` operator. `IN` returns `true` if the first operand matches _any_ of the values in the second operand, and `false` otherwise. The `IN` operator is shorthand for multiple `OR` conditions.
+
+These two queries are equivalent
+```sql
+SELECT
+  product_name,
+  shipment_status
+FROM
+  products
+WHERE
+  shipment_status IN ('shipped', 'preparing', 'out of stock');
+```
+```sql
+SELECT
+  product_name,
+  shipment_status
+FROM
+  products
+WHERE
+  shipment_status = 'shipped'
+  OR shipment_status = 'preparing'
+  OR shipment_status = 'out of stock';
+```
+### Assignment
+Write a `SELECT` statement that returns `name`, `age`, & `country_code`
+```sql
+SELECT
+  name,
+  age,
+  country_code
+FROM
+  users
+WHERE
+  country_code IN ('US', 'CA', 'MX');
+```
