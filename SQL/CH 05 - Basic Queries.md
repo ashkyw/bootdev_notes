@@ -315,5 +315,14 @@ WHERE
 Write a query that returns every user from the `users` table, including all columns, plus an additional column named `discount_percent`
 `discount_percent` should have an integer value of `10` or `0`, depending on if the user matches any discount condition
 ```sql
-
+SELECT
+  *,
+  IIF(
+    age > 55
+    OR country_code = 'CA',
+    10,
+    0
+  ) AS discount_percent
+FROM
+  users;
 ```
