@@ -230,3 +230,90 @@ FROM
 WHERE
   country_code IN ('US', 'CA', 'MX');
 ```
+# Like
+Sometimes we don't have the luxury of knowing _exactly_ what it is we need to query. Have you ever wanted to look up a song or a video but you only remember _part_ of the name? SQL offers us an option for when we're in situation `LIKE` this.
+
+The `LIKE` keyword allows for the use of the `%` & `_` wildcard operators. 
+## `%` Operator
+The `%` operator will match zero or more characters. We can use this operator within our query string to find more than just exact matches, depending on where we place it.
+
+Product starts with banana:
+```sql
+SELECT
+  *
+FROM
+  products
+WHERE
+  product_name LIKE 'banana%';
+```
+Product ends with banana:
+```sql
+SELECT
+  *
+FROM
+  products
+WHERE
+  product_name LIKE '%banana';
+```
+Product contains banana:
+```sql
+SELECT
+  *
+FROM
+  products
+WHERE
+  product_name LIKE '%banana%';
+```
+### Assignment
+Return all fields for records in the `users` table where the user's `name` starts with `Bo`
+```sql
+SELECT
+  *
+FROM
+  users
+WHERE
+  name LIKE 'Bo%';
+```
+# `_` operator
+Matches only a _single_ character.
+```sql
+SELECT
+  *
+FROM
+  products
+WHERE
+  product_name LIKE '_oot';
+```
+Above matches products like:
+  * boot
+  * root
+  * foot
+```sql
+SELECT
+  *
+FROM
+  products
+WHERE
+  product_name LIKE '__oot';
+// Note two underscores
+```
+Above matches products like:
+  * shoot
+  * groot
+
+### Assignment
+Return all fields from `users` for users whose names start with `Bo` & are exactly 5 characters long.
+```sql
+SELECT
+  *
+FROM
+  users
+WHERE
+  name LIKE '%Bo___';
+```
+### Query Practice
+Write a query that returns every user from the `users` table, including all columns, plus an additional column named `discount_percent`
+`discount_percent` should have an integer value of `10` or `0`, depending on if the user matches any discount condition
+```sql
+
+```
