@@ -193,17 +193,17 @@ Return the **total** amount spent by each user on **lunch** where the **balance*
 ```sql
 SELECT
   sender_id,
-  SUM(amount)
+  SUM(amount) AS balance
 FROM
   transactions
+WHERE
+  sender_id IS NOT NULL
+  AND note LIKE '%lunch%'
+  AND was_successful = true
 GROUP BY
   sender_id
-WHERE
-  sender_id != NULL
-  AND note = 'lunch'
-  AND was_successful = true
 HAVING
-  balance > 20
+  SUM(amount) > 20
 ORDER BY
-  balance;
+  balance ASC;
 ```
