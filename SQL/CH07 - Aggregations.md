@@ -207,3 +207,58 @@ HAVING
 ORDER BY
   balance ASC;
 ```
+# HAVING vs. WHERE in SQL
+It's common for devs to get confused about the difference between the `HAVING` & `WHERE` clauses - they're pretty similar after all.
+
+The difference, though, is straightforward enough:
+  * A `WHERE` condition is applied to _ALL_ the data in a query _BEFORE_ it's grouped by a `GROUP BY` clause.
+  * A `HAVING` condition is applied only to the _grouped rows_ that are returned _AFTER_ a `GROUP BY` is applied.
+
+This means that if you want to filter based on the result of an aggregation, you need to use `HAVING`. If you want to filter on a value that's present in the raw data, you should use a simple `WHERE` clause.
+
+# ROUND
+Sometimes we need to round numbers, particularly when working with the results of an aggregation. We can use the `ROUND()` function to get the job done.
+
+The SQL `ROUND()` function allows you to specify both the value, and precision you want to round.
+```sql
+ROUND(value, precision)
+```
+If no precision is given, SQL will round the value to the nearest _whole_ value:
+```sql
+SELECT
+  ROUND(AVG(song_length))
+FROM
+  songs;
+```
+This query returns the average `song_length` from the `songs` table, rounded to the nearest whole number.
+
+If we do provide a precision, SQL will round to that many decimal places:
+```sql
+SELECT
+  ROUND(AVG(song_length), 1)
+FROM
+  songs;
+```
+The same query, but rounded to a single decimal place.
+## Assignment
+* Fix the query so that it returns as a whole number.
+* Rename the resulting column to `round_age`
+```sql
+SELECT
+  ROUND(AVG(age)) as round_age
+FROM
+  users
+WHERE
+  country_code = 'US';
+```
+# Query Practice
+Write a query that returns two columns, the `country_code` & the average age of users for records with that `country_code`. Round the age to the nearest whole number returned as `average_age`
+```sql
+SELECT
+  country_code,
+  ROUND(AVG(age)) AS average_age
+FROM
+  users
+GROUP BY
+  country_code;
+```
