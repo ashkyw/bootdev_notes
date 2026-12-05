@@ -90,3 +90,26 @@ WHERE
   )
   AND is_admin = false;
 ```
+# No Tables
+When working on a back-end application, this doesn't come up often, but it's important to remember that SQL is a **full programming language**. We usually use it to interact with data stored in tables, but it's quite flexible & powerful. For example, you can `SELECT` information that's simply calculated with no tables necessary.
+```sql
+SELECT
+  5 + 10 AS sum;
+
+-- 15
+```
+## Assignment
+Write a query that returns all columns for all `users` who are more than `40` years old.
+
+The table stores age in _days_, in the `age_in_days` field. Use a subquery to convert `40 years → days` & filter on that. Assume every year has `365` days
+```sql
+SELECT
+  *
+FROM
+  users
+WHERE
+  age_in_days > (
+    SELECT
+      365 * 40
+  );
+```
