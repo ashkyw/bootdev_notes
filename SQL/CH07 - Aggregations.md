@@ -200,4 +200,10 @@ GROUP BY
   sender_id
 WHERE
   sender_id != NULL
+  AND note = 'lunch'
+  AND was_successful = true
+HAVING
+  balance > 20
+ORDER BY
+  balance;
 ```
