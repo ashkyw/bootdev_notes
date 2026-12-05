@@ -29,3 +29,140 @@ WHERE
   user_id = 6
   AND was_successful = true;
 ```
+
+# SUM
+The `SUM` aggregation function returns the sum of a set of values.
+
+For example, the query below returns a single record containing a single field. The returned value is equal to the _total_ salary being collected by all of the `employees` in the `employees` table.
+```sql
+SELECT
+  SUM(salary)
+FROM
+  employees;
+```
+Which returns
+|SUM (SALARY)|
+|-|
+|2483|
+## Assignment
+Write a `query` that returns the `SUM` aggregation of the `amount`s for all of Bob's _successful_ transactions (`user_id` is `9`).
+```sql
+SELECT
+  SUM(amount)
+FROM
+  transactions
+WHERE
+  user_id = 9 
+  AND was_successful = true;
+```
+# MAX
+As one might reasonably expect, the `MAX` function retrieves the _largest_ value from a set of values.
+```sql
+SELECT
+  MAX(price)
+FROM
+  products;
+```
+This query looks through all the rows in the `products` table and returns the largest `price` value. Remember, it only returns the `price`, not the rest of the record. You always need to specify each field you want to query to return.
+## Assignment
+  * Use a `MAX` aggregation to return the `age` of the oldest `user` who is also an admin
+  * Alias the returned column so that it's just named `age`
+```sql
+SELECT
+  MAX(age) AS age
+FROM
+  users
+WHERE
+  is_admin = true;
+```
+# MIN
+The `MIN` function works the same as the `MAX` function but finds the _lowest_ value instead of the _highest_ value.
+```sql
+SELECT
+  product_name,
+  MIN(price)
+FROM
+  products;
+```
+This query returns the `product_name` & the `price` fields of the record with the lowest `price`
+## Assignment
+  * Find the `MIN age` from the `users` table where `country_code = 'US'`
+  * Alias the column as `age`
+```sql
+SELECT
+  MIN(age) AS age
+FROM
+  users
+WHERE
+  country_code = 'US';
+```
+# GROUP BY
+There are times when we need to group data based on specific values.
+
+SQL offers the `GROUP BY` clause, which can group rows that have similar values into "summary" rows. It returns one row for each group. The interesting part is that each group can have an aggregation function applied to it that operates only on the grouped data.
+
+### Example
+Imagine we have a database of songs & albums:
+|song_id|title|album_id|
+|-|-|-|
+|1|Crawl|10|
+|2|Oakland|10|
+|3|Bonfire|11|
+|4|Fire Fly|11|
+|5|Heartbeat|11|
+|6|Sober|12|
+
+If we want to see how many songs are on each album, we can query like this:
+```sql
+SELECT
+  album_id,
+  COUNT(song_id) AS song_count
+FROM
+  songs
+GROUP BY
+  album_id;
+```
+This query retrieves a count of all the songs on each album. One record is returned per album, & they each have their own `count`:
+|song_id|song_count|
+|-|-|
+|10|2|
+|11|3|
+|12|1|
+## Assignment
+Get the balance of each `user` with **successful** transactions
+  * Use `SUM` with `GROUP BY`
+  * The row for each user should contain `user_id`, the `balance` alias column, from the sum of successful transaction `amount`s
+```sql
+SELECT
+  user_id,
+  SUM(amount) AS balance
+FROM
+  transactions
+WHERE
+  was_successful = true
+GROUP BY
+  user_id;
+```
+# AVG()
+Just like we may want to find the `MIN` or `MAX` values within a dataset, sometimes we just want the average.
+
+SQL offers the `AVG()` function. Similar to `MAX()`, `AVG()` calculates the average of all non-`NULL` values.
+```sql
+SELECT
+  AVG(song_length)
+FROM
+  songs;
+```
+This query returns the average `song_length` in the `songs` table.
+## Assignment
+Return a single value representing the average age of all `users` where `country_code = 'US'`
+```sql
+SELECT
+  AVG(age)
+FROM
+  users
+WHERE
+  country_code = 'US';
+```
+# HAVING
+When we need to filter the results of a `GROUP BY` query even further, we can use the `HAVING` clause. `HAVING` specifies a search condition 
