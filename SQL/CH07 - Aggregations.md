@@ -165,4 +165,39 @@ WHERE
   country_code = 'US';
 ```
 # HAVING
-When we need to filter the results of a `GROUP BY` query even further, we can use the `HAVING` clause. `HAVING` specifies a search condition 
+When we need to filter the results of a `GROUP BY` query even further, we can use the `HAVING` clause. `HAVING` specifies a search condition for a group.
+
+The `HAVING` clause is similar to the `WHERE` clause, but operates on groups _after_ they've been grouped, rather than rows _before_ they've been grouped.
+```sql
+SELECT
+  album_id,
+  COUNT(id) AS count
+FROM
+  songs
+GROUP BY
+  album_id
+HAVING
+  COUNT(id) > 5;
+```
+This returns the `album_id` & the count of its songs, but only for albums with more than `5` songs.
+## Assignment
+Return the **total** amount spent by each user on **lunch** where the **balance** is > `20`
+  * Return a `sender_id` & a `balance`
+  * `balance` = `SUM(amount)`
+  * Don't return any rows where `sender_id = NULL`
+  * Only successful transactions
+  * `note = 'lunch'`
+  * `GROUP BY sender_id`
+  * `balance > 20`
+  * Order the results by `balance` ascending
+```sql
+SELECT
+  sender_id,
+  SUM(amount)
+FROM
+  transactions
+GROUP BY
+  sender_id
+WHERE
+  sender_id != NULL
+```
