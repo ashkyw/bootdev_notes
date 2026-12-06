@@ -85,3 +85,90 @@ CREATE TABLE products_suppliers (
 ```
 This lets multiple rows share the same `product_id` **or** `supplier_id` but it prevents any two rows from having both the same `product_id` **&** `supplier_id`.
 ## Assignment
+Use a joining table to link users & countries
+  1. Create a new table called `countries`.
+     * `id`: integer primary key
+     * `country_code`:`TEXT`
+     * `name`: `TEXT`
+  2. Create a new table called `users_countries`.
+     * `country_id`
+     * `user_id`
+  3. Add a "unique together" constraint on those ID fields
+  4. Add foreign keys for those ID fields so that each one references its respective ID in the `users` or `countries` table
+```sql
+CREATE TABLE users (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  age INTEGER NOT NULL,
+  username TEXT UNIQUE NOT NULL,
+  password TEXT NOT NULL,
+  is_admin BOOLEAN
+);
+
+CREATE TABLE countries (
+  id INTEGER PRIMARY KEY,
+  country_code TEXT,
+  name TEXT
+);
+
+CREATE TABLE users_countries (
+  country_id,
+  user_id,
+  UNIQUE (country_id, user_id)
+  FOREIGN KEY (country_id) REFERENCES users (id),
+  FOREIGN KEY (user_id) REFERENCES countries (id)
+);
+```
+# Database Normalization
+Database Normalization is a method for structuring your database schema in a way that helps:
+  * Improve data integrity
+  * Reduce data redundancy
+
+### What is Data Integrity
+"Data integrity" refers to the accuracy & consistency of data. For example, if a user's _age_ is stored in a database, rather than their _birfday_, that data becomes incorrect automatically with the passage of time.
+
+It would be better to _store_ a birfday & _calculate_ the age as needed.
+
+A birfday is **raw** data - it never changes. An age is **precomputed** data - it becomes stale over time.
+
+### What is Data Redundancy?
+"Data Redundancy" occurs when the same piece of data is stored in multiple places. For example: saving the same file multiple times to different hard drives. 
+
+Data redundancy can be problematic, especially when data in one place is changed such that the data is no longer consistent across all copies of that data.
+
+# Normal Forms
+The creator of "database normalization", [Edgar F. Codd](https://en.wikipedia.org/wiki/Edgar_F._Codd) described different "normal forms" a database can adhere to.
+
+Common types:
+
+  * 1NF (First normal form)
+  * 2NF (Second normal form)
+  * 3NF (Third normal form)
+  * BCNF (Boyce-Codd normal form)
+
+In short, first normal form is the _least_ normalized form, and Boyce-Codd is the _most_ normalized form we'll cover. 
+The more normalized a database, the better its data integrity, and the less duplicate data you'll have.
+
+![Normal forms](https://github.com/ashkyw/bootdev_notes/blob/main/pictures/types%20of%20relationships.svg)
+
+### 1NF (First normal form)
+  1. Every row must have a unique primary key
+  2. There can be no nested tables
+
+### 2NF (Second normal form)
+  1. Every row must have a unique primary key
+  2. There can be no nested tables
+  3. All columns that are not part of the primary key must be dependent on the primary key, not just part of it.
+
+### 3NF (Third normal form)
+  1. Every row must have a unique primary key
+  2. There can be no nested tables
+  3. All columns that are not part of the primary key must be dependent on the primary key, not just part of it.
+  4. All the columns not in the primary key must be dependent only on the primary key.
+
+### BCNF (Boyce-Codd normal form)
+  1. Every row must have a unique primary key
+  2. There can be no nested tables
+  3. All columns that are not part of the primary key must be dependent on the primary key, not just part of it.
+  4. All the columns not in the primary key must be dependent only on the primary key.
+  5. A column that is part of the primary key may not be dependent on a column that is not part of the primary key.
