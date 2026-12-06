@@ -141,16 +141,6 @@ The creator of "database normalization", [Edgar F. Codd](https://en.wikipedia.or
 
 Common types:
 
-  * 1NF (First normal form)
-  * 2NF (Second normal form)
-  * 3NF (Third normal form)
-  * BCNF (Boyce-Codd normal form)
-
-In short, first normal form is the _least_ normalized form, and Boyce-Codd is the _most_ normalized form we'll cover. 
-The more normalized a database, the better its data integrity, and the less duplicate data you'll have.
-
-![Normal forms](https://github.com/ashkyw/bootdev_notes/blob/main/pictures/types%20of%20relationships.svg)
-
 ### 1NF (First normal form)
   1. Every row must have a unique primary key
   2. There can be no nested tables
@@ -172,3 +162,41 @@ The more normalized a database, the better its data integrity, and the less dupl
   3. All columns that are not part of the primary key must be dependent on the primary key, not just part of it.
   4. All the columns not in the primary key must be dependent only on the primary key.
   5. A column that is part of the primary key may not be dependent on a column that is not part of the primary key.
+
+In short, first normal form is the _least_ normalized form, and Boyce-Codd is the _most_ normalized form we'll cover. 
+The more normalized a database, the better its data integrity, and the less duplicate data you'll have.
+
+![Normal forms](https://github.com/ashkyw/bootdev_notes/blob/main/pictures/Normal%20forms.svg)
+
+# Primary Keys
+Up until now, a table's primary key has only been one column. But we need to expand the definition of a primary key to allow for a _combination of columns_ (or a [composite key](https://en.wikipedia.org/wiki/Composite_key)) to be used to identify the records of a table.
+
+In the many-to-many joining table `products_suppliers`, we used `UNIQUE (product_id, supplier_id)`to prevent duplicate pairs of IDs. We can instead declare that pair as the table's primary key:
+```sql
+CREATE TABLE products_suppliers (
+  product_id INTEGER NOT NULL,
+  supplier_id INTEGER NOT NULL,
+  PRIMARY KEY (product_id, supplier_id)
+);
+```
+Neither ID has to be unique on its own, but their combination must be. We explicitly add `NOT NULL` because SQLite allows `NULL` values in composite keys on ordinary tables.
+
+### Candidate Keys
+In some tables, it may be possible to use columns other than the primary key to uniquely identify each record. Each possible _minimal_ means of uniquely identifying records is known as a [candidate key](https://en.wikipedia.org/wiki/Candidate_key). The primary key is a candidate key, but there may be others.
+
+**When applying database normalization, we have to consider every candidate key.**
+
+Take a `users` table with `id` & `email` columns:
+```sql
+CREATE TABLE users (
+  id INTEGER PRIMARY KEY,
+  email TEXT UNIQUE NOT NULL,
+  full_name TEXT
+);
+```
+Both primary key `id` & unique `email` are candidate keys because they can be used to identify each row.
+
+## Assignment
+```sql
+
+```
