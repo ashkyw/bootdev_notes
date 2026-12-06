@@ -7,5 +7,5 @@ There are 3 primary types of relationships in a relational database:
   2. One-to-many
   3. Many-to-many
 
-[](https://github.com/ashkyw/bootdev_notes/blob/main/pictures/types%20of%20relationships.svg)
+![Types of relationships](https://github.com/ashkyw/bootdev_notes/blob/main/pictures/types%20of%20relationships.svg)
 
