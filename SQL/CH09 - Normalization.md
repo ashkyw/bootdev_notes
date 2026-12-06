@@ -70,4 +70,18 @@ A many-to-many relationship occurs when multiple records in one table can be rel
 ### Joining Table
 Joining tables help define many-to-many relationships among data in a database. As an example, when defining the relationship above between products & suppliers, we would define a joining table called `products_suppliers` that constrains the primary keys from the tables to be joined.
 
-Then, when we want to see if a supplier offers a specific product, we can look in the joining table to see if the 
+Then, when we want to see if a supplier offers a specific product, we can look in the joining table to see if the IDs share a row.
+
+### Unique Constraint Across Two Fields
+When enforcing specific schema constraints, we may need to enforce the `UNIQUE` constraint across two different fields.
+```sql
+CREATE TABLE products_suppliers (
+  product_id INTEGER,
+  supplier_id INTEGER,
+  UNIQUE (product_id, supplier_id),
+  FOREIGN KEY (product_id) REFERENCES products (id),
+  FOREIGN KEY (supplier_id) REFERENCES suppliers (id)
+);
+```
+This lets multiple rows share the same `product_id` **or** `supplier_id` but it prevents any two rows from having both the same `product_id` **&** `supplier_id`.
+## Assignment
