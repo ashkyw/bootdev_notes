@@ -198,5 +198,61 @@ Both primary key `id` & unique `email` are candidate keys because they can be us
 
 ## Assignment
 ```sql
+CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT NOT NULL);
 
+CREATE TABLE countries (id INTEGER PRIMARY KEY, country_code TEXT, name TEXT);
+
+CREATE TABLE users_countries (
+  country_id INTEGER NOT NULL,
+  user_id INTEGER NOT NULL,
+  PRIMARY KEY (country_id, user_id),
+  FOREIGN KEY (country_id) REFERENCES countries (id),
+  FOREIGN KEY (user_id) REFERENCES users (id)
+);
+```
+# Functional Dependencies
+If a column's value is determined by one or more other columns, then that forms a [functional dependency](https://en.wikipedia.org/wiki/Functional_dependency)
+| employee_name | department_id | department_name |
+|-|-|-|
+| Lane | 10 | Accounting |
+| Daniel | 10 | Accounting |
+| Allan | 20 | Marketing |
+
+Here, `department_id` determines `department_name`. The data that "department 10 is Accounting" is _duplicated_ in the first & second rows. This _data redundancy_ is why data normalization cares about dependencies between columns.
+
+# First Normal Form (1NF)
+
+It be compliant with [first normal form](https://en.wikipedia.org/wiki/First_normal_form) (1NF for short), a database table simply needs to follow two rules:
+  * It must have a unique primary key
+  * A cell can't have a nested table as its value
+
+### Example of _NOT_ 1NF
+| name | age | email |
+|-|-|-|
+| Lane | 27 | lane@example.com |
+| Lane | 27 | lane@example.com |
+| Allan | 27 | allan@example.com |
+
+The above does not adhere to 1NF. It has two identical rows, so there isn't a unique primary key for each row.
+
+### Example of 1NF
+The simplest (not the only) way to get into 1NF is to add a unique `id` column.
+| id | name | age | email |
+|-|-|-|-|
+| 1 | Lane | 27 | lane@example.com |
+| 2 | Lane | 27 | lane@example.com |
+| 3 | Allan | 27 | allan@example.com |
+It's worth noting that creating a composite key is also an option.
+
+### _Almost Always_ *Adhere to 1NF*
+First Normal Form is simply a good idea.
+
+## Assignment
+Add in `id` column as the primary key to make this table 1NF
+```sql
+CREATE TABLE companies (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL, 
+  num_employees INTEGER NOT NULL
+  );
 ```
