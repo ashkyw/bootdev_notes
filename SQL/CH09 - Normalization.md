@@ -256,3 +256,51 @@ CREATE TABLE companies (
   num_employees INTEGER NOT NULL
   );
 ```
+# Second Normal Form (2NF)
+A table in [second normal form](https://en.wikipedia.org/wiki/Second_normal_form) (2NF) follows all the rules of first normal form, & one _additional_ rule:
+  * Columns that belong to no candidate key must depend on every _whole_ candidate key, not just part of one.
+
+### Example of 1NF but ***NOT*** 2NF
+In this example the primary key is a combination of `first_name` & `last_name`.
+| first_name | last_name | first_initial |
+|-|-|-|
+| Lane | Wagner | l |
+| Lane | Small | l |
+| Allan | Wagner | a |
+This table does _not_ adhere to 2NF. The `first_initial` column is entirely dependent on the `first_name` column, rendering it _redundant_.
+
+### Example of 2NF
+One way to convert the table above to 2NF is to move `first_initial` to a new table that maps each `first_name` directly to its `first_initial`. This removes any duplicates by storing each name & initial once.
+| first_name | last_name |
+|-|-|
+| Lane | Wagner |
+| Lane | Small |
+| Allan | Wagner |
+
+| first_name | first_initial |
+|-|-|
+| Lane | l |
+| Lane | l |
+| Allan | a |
+
+### 2NF is _usually_ a good idea
+You should probably _default_ to keeping your tables in second normal form. That said, there are good reasons to deviate from it, particularly for performance reasons. When you have to query a second table that can take longer.
+
+## Assignment
+Remove the `revenue` column from the `users_companies` table.
+```sql
+CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT NOT NULL, age INTEGER NOT NULL);
+
+CREATE TABLE companies (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  num_employees INTEGER NOT NULL,
+  revenue REAL
+);
+
+CREATE TABLE users_companies (
+  user_id INTEGER NOT NULL,
+  company_id INTEGER NOT NULL,
+  PRIMARY KEY (user_id, company_id)
+);
+```
