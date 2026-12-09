@@ -304,3 +304,47 @@ CREATE TABLE users_companies (
   PRIMARY KEY (user_id, company_id)
 );
 ```
+# Third Normal Form (3NF)
+
+A table in [third normal form](https://en.wikipedia.org/wiki/Third_normal_form) follows all the rules of second normal form, _plus_ the following rule:
+
+  * All columns that aren't part of a candidate key are dependent _solely_ on the candidate keys. They cannot depend on a non-candidate key column.
+
+Notice that this is only _slight"y_ different from 2NF. In 2NF, we can't have a column completely dependent on only _part_ of the candidate keys; in 3NF we can't have a column that is entirely dependent on _anything_ that ***ISN'T*** in the candidate keys.
+
+### Example of 2NF but ***NOT*** 3NF
+In this example, `id` & `email` are candidate keys, & we've chosen `id` as the primary key
+| id | name | first_initial | email |
+|-|-|-|-|
+| 1 | Lane | l | lane.works@example.com |
+| 2 | Breanna | b | breanna@example.com |
+| 3 | Lane | l | lane.right@example.com |
+This table _is_ in 2NF because both candidate keys are single columns, so there's no partial-key dependency. However, it's not in 3NF because `first_initial` _is_ dependent on the `name` column, which isn't a candidate key.
+
+### Example of 3NF
+One way to convert the table above to 3NF is to move `first_initial` to a new table keyed by `name`. The `name → first_initial` dependency now lives in a table where `name` is the primary key. Notice how similar this is to 2NF.
+
+| id | name | email |
+|-|-|-|
+| 1 | Lane | lane.works@example.com |
+| 2 | Breanna | breanna@example.com |
+| 3 | Lane | lane.right@example.com |
+
+| name | first_initial |
+|-|-|
+| Lane | l | 
+| Breanna | b |
+| Lane | l |
+
+We could also calculate the initial from `name` instead of storing it.
+
+### 3NF is _usually_ a good idea.
+The same exact rule of thumb applies to the second & third forms.
+
+>[!TIP]
+>Optimize for data integrity & data de-duplication _first_ by adhering to 3NF. If you have speed issues, de-normalize accordingly.
+
+## Assignment
+Fix the tables.
+  * Remove the `size` column from the `companies` table.
+  * Change the `SELECT` statement to _calculate_ a `size` field in the result set.
