@@ -424,3 +424,10 @@ The same rule-of-thumb appiles to 2NF, 3NF, & BCNF. That said, it's unlikely you
 
 >[!TIP]
 >Optimize for data integrity & data de-duplication _first_ by adhering to BCNF. If you have speed issues, de-normalize accordingly.
+
+# Rules of thumb for database design
+1. Every table should always have a unique identifier (primary key)
+2. 90% of the time, that unique identifier will have a single column named `id`
+3. Avoid duplicate data
+4. Avoid storing data that is completely dependent on other data. Instead, compute it on the fly when you need it.
+5. Keep your schema as simple as you can. Optimize for a _normalized_ database first. Only denormalize for speed's sake when you start to run into performance issues.
