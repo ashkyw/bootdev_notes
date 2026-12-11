@@ -383,3 +383,44 @@ SELECT
 FROM
   companies;
 ```
+# Boyce-Codd Normal Form (BCNF)
+A table in [BCNF](https://en.wikipedia.org/wiki/Boyce%E2%80%93Codd_normal_form) follows all the rules of third normal form, plus _one additional rule_:
+  * A column that's part of a primary key can _not_ be entirely dependent on a column that's _not_ part of that primary key.
+
+This only comes into play when there are multiple possible primary key combinations that overlap. Another name for this is "overlapping candidate keys."
+
+Only in rare cases a table in 3NF does _not_ meet the requirements of BCNF.
+
+### Example of 3NF but ***NOT*** BCNF
+
+| release_year | release_date | sales | name |
+|-|-|-|-|
+| 2001 | 2001-01-02 | 100 | Kiss me tender |
+| 2001 | 2001-01-02 | 200 | Bloody Mary |
+| 2002 | 2002-04-14 | 100 | I wanna be them |
+| 2002 | 2002-04-14 | 200 | He got me |
+
+The interesting thing here is that there are three possible primary keys:
+  * `release_year` + `sales`
+  * `release_date` + `sales`
+  * `name`
+
+This means that by definition, this table _is_ in 2NF & 3NF because those forms only restrict how dependent a column that is _not_ part of a primary key can be.
+
+However, this tale is _not_ in BCNF because `release_year` is entirely dependent on `release_date`.
+
+### Example of BCNF
+The easiest way to fix the table in the above example is to remove the duplicate data from `release_date`. Let's make that column `release_month_and_day`
+
+| release_year | release_month_and_day | sales | name |
+|-|-|-|-|
+| 2001 | 01-02 | 100 | Kiss me tender |
+| 2001 | 01-02 | 200 | Bloody Mary |
+| 2002 | 04-14 | 100 | I wanna be them |
+| 2002 | 04-14 | 200 | He got me |
+
+### BCNF is _usually_ a good idea.
+The same rule-of-thumb appiles to 2NF, 3NF, & BCNF. That said, it's unlikely you'll see BCNF-specific issues in practice.
+
+>[!TIP]
+>Optimize for data integrity & data de-duplication _first_ by adhering to BCNF. If you have speed issues, de-normalize accordingly.
