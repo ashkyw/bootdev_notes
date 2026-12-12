@@ -93,17 +93,24 @@ Join the `users` & `transactions` tables on `user_id` & `transactions.user_id`
  * Be sure to still return user records for users who have no transactions
  * Do _not_ alias the tables.
 ```sql
-
+SELECT
+  users.name,
+  SUM(transactions.amount) AS transaction_sum,
+  COUNT(transactions.id) AS transaction_count
+FROM
+  users
+  LEFT JOIN transactions ON users.id = transactions.user_id
+GROUP BY
+  users.id
+ORDER BY
+  transaction_sum DESC;
 ```
 # Right Join
+A `RIGHT JOIN` is, as you may expect, the opposite of a `LEFT JOIN`. It returns all records from `table_b` regardless of matches, and all matching records between the two tables.
+
 ![Right Join](https://github.com/ashkyw/bootdev_notes/blob/main/pictures/right%20join.svg)
-## Assignment
-```sql
+A `RIGHT JOIN` is just a `LEFT JOIN` with the order of the tables switched, so in most cases `LEFT JOIN` is preferred for readability.
 
-```
 # Full Join
-## Assignment
-```sql
-
-```
+A `FULL JOIN` combines the result set of the `LEFT JOIN` & `RIGHT JOIN` commands. It returns _all_ records from both `table_a` & `table_b` regardless of whether or not they have matches.
 ![Full Join](https://github.com/ashkyw/bootdev_notes/blob/main/pictures/full%20join.svg)
