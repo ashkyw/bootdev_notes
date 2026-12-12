@@ -431,3 +431,10 @@ The same rule-of-thumb appiles to 2NF, 3NF, & BCNF. That said, it's unlikely you
 3. Avoid duplicate data
 4. Avoid storing data that is completely dependent on other data. Instead, compute it on the fly when you need it.
 5. Keep your schema as simple as you can. Optimize for a _normalized_ database first. Only denormalize for speed's sake when you start to run into performance issues.
+
+# Query Practice
+  1. Create a new table called `banks` that contain any bank-related columns that were incorrectly added to the `users` table.
+  2. Create a joining table called `users_banks` with `user_id` & `bank_id` columns. Add and constraints needed to ensure there is _never_ a duplicate row with the same `user_id` & `bank_id` combination
+```sql
+
+```
