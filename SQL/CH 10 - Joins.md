@@ -4,7 +4,7 @@ Joins are one of the most important features that SQL offers. Joins allow us to 
 ### Inner Join
 The simplest & most common type of join in SQL is the `INNER JOIN`. By default, a `JOIN` command is an `INNER JOIN`. An `INNER JOIN` returns all of the records in a `table_a` that have matching records in `table_b` as demonstrated by the following Venn diagram.
 
-![Joins](https://github.com/ashkyw/bootdev_notes/blob/main/pictures/joins.svg)
+![Inner Join]([https://github.com/ashkyw/bootdev_notes/blob/main/pictures/joins.svg](https://github.com/ashkyw/bootdev_notes/blob/main/pictures/inner%20join.svg))
 
 ### ON
 To perform a table join, we need to tell the database how to "match up" the rows from each table. The `ON` clause specifies the columns from each table that should be compared.
@@ -70,3 +70,40 @@ ORDER BY
   country_name ASC;
 ```
 # Left Join
+A `LEFT JOIN` will return every record from `table_a` regardless of whether or not any of those records have a match in `table_b`. A left join will _also_ return any matching records from `table_b`. Here's the Venn Diagarm
+![Left Join](https://github.com/ashkyw/bootdev_notes/blob/main/pictures/left%20join.svg)
+A small trick you can do to make writing the SQL query easier is to define an alias for each table.
+```sql
+SELECT
+ e.name,
+ d.name
+FROM
+ employees e
+ LEFT JOIN departments d ON e.department_id = d.id;
+```
+Notice the simple alias declarations `e` & `d` for `employees` & `departments`
+## Assignment
+Join the `users` & `transactions` tables on `user_id` & `transactions.user_id`
+ * Return the following:
+   1. User's `name` as `name`
+   2. Sum of all users transaction `amount`s as `transaction_sum`
+   3. The count of all their transactions as `transaction_count`
+ * Group the data by user's `id`
+ * Order by `transaction_sum` in descending order
+ * Be sure to still return user records for users who have no transactions
+ * Do _not_ alias the tables.
+```sql
+
+```
+# Right Join
+![Right Join](https://github.com/ashkyw/bootdev_notes/blob/main/pictures/right%20join.svg)
+## Assignment
+```sql
+
+```
+# Full Join
+## Assignment
+```sql
+
+```
+![Full Join](https://github.com/ashkyw/bootdev_notes/blob/main/pictures/full%20join.svg)
