@@ -114,3 +114,70 @@ A `RIGHT JOIN` is just a `LEFT JOIN` with the order of the tables switched, so i
 # Full Join
 A `FULL JOIN` combines the result set of the `LEFT JOIN` & `RIGHT JOIN` commands. It returns _all_ records from both `table_a` & `table_b` regardless of whether or not they have matches.
 ![Full Join](https://github.com/ashkyw/bootdev_notes/blob/main/pictures/full%20join.svg)
+
+# Join Practice
+Joins take some time to get used to, but the key to understanding them & using them effectively is _practice!_
+
+### Multiple Joins
+
+To incorporate data from _more than two_ tables, you can utilize multiple joins to execute more complex queries:
+```sql
+SELECT
+ *
+FROM
+ employees
+ LEFT JOIN departments ON employees.department_id = departments.id
+ INNER JOIN regions ON departments.region_id = regions.id;
+```
+## Assignment
+Write a query that returns the following fields using `user` data:
+ * user's `id`
+ * user's `name`
+ * user's `age`
+ * user's `username`
+ * user's country renamed to `country_name`
+ * sum of all amounts of the user's _successful_ transactions renamed to `balance`
+Return only a **single user record** - specifically the one **whose `id` is `6`**
+```sql
+SELECT
+  users.id,
+  users.name,
+  users.age,
+  users.username,
+  countries.name AS country_name,
+  SUM(transactions.amount) AS balance
+FROM
+  users
+  LEFT JOIN transactions ON transactions.user_id = users.id
+  AND transactions.was_successful
+  INNER JOIN countries ON users.country_code = countries.country_code
+WHERE
+  users.id = 6;
+```
+
+# Query Practice
+Write an SQL statement that includes an `INNER JOIN` and returns the following:
+ * user's `name`
+ * user's `username`
+ * count of support tickets attributed to that user as `support_ticket_count`
+With the constraints:
+ * Exclude any tickets that have `"Account Access"` as the `issue_type`
+ * Return records only for users who have more than `1` non-"Account Access" support ticket
+ * Sort the records so that users with the _most_ support tickets appear first
+```sql
+SELECT
+  users.name,
+  users.username,
+  COUNT(support_tickets.id) AS support_ticket_count
+FROM
+  users
+  INNER JOIN support_tickets ON users.id = support_tickets.user_id
+WHERE
+  support_tickets.issue_type != 'Account Access'
+GROUP BY
+  users.id
+HAVING
+  support_ticket_count > 1
+ORDER BY
+  support_ticket_count DESC;
+```
