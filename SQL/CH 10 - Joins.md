@@ -62,9 +62,11 @@ Adjust the query to:
 SELECT
   users.name,
   users.age,
-  name.countries AS country_name
-
+  countries.name AS country_name
 FROM
   users
-  INNER JOIN 
+  INNER JOIN countries ON countries.country_code = users.country_code
+ORDER BY
+  country_name ASC;
 ```
+# Left Join
