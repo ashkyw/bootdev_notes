@@ -434,7 +434,8 @@ The same rule-of-thumb appiles to 2NF, 3NF, & BCNF. That said, it's unlikely you
 
 # Query Practice
   1. Create a new table called `banks` that contain any bank-related columns that were incorrectly added to the `users` table.
-  2. Create a joining table called `users_banks` with `user_id` & `bank_id` columns. Add and constraints needed to ensure there is _never_ a duplicate row with the same `user_id` & `bank_id` combination
+  2. Create a joining table called `users_banks` with `user_id` & `bank_id` columns. Add and constraints needed to ensure there is _never_ a duplicate row with the same `user_id` & `bank_id` combination.
+  3. Add foreign keys so `user_id` references `users(id)` & `bank_id` references `bank(id)`
 ```sql
 
 ```
