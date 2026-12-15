@@ -53,3 +53,11 @@ def log_issues(issues: list[Issue]) -> None:
 
 await main()
 ```
+# HTTP Requests & Responses
+At the heart of HTTP is a simple request-respose system. The "requesting" computer, also known as the ["client"](https://en.wikipedia.org/wiki/Client_(computing)), asks another computer for some information. That computer, ["the server"](https://en.wikipedia.org/wiki/Server_(computing))sends back a response with the information that was requested.
+
+![HTTP Requests](https://github.com/ashkyw/bootdev_notes/blob/main/pictures/http%20request.svg)
+
+Think of it as a simple question-and-answer system.
+ * Request: "What issues are on Jello"
+ * Response: `["Fix bug", "Improve auth flow"]`
