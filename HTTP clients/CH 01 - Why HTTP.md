@@ -61,3 +61,9 @@ At the heart of HTTP is a simple request-respose system. The "requesting" comput
 Think of it as a simple question-and-answer system.
  * Request: "What issues are on Jello"
  * Response: `["Fix bug", "Improve auth flow"]`
+
+# HTTP Powers Websites
+
+There are other protocols for communicating over the internet, but HTTTP is the most popular and is _particularly great for websites & web applications._ Each time you visit a website, your browser is making an HTTP request to that website's server. The server responds with all the text, images, & styling information that your browser needs to render.
+
+![HTTP powers websites](https://github.com/ashkyw/bootdev_notes/blob/main/pictures/http%20powers.svg)
