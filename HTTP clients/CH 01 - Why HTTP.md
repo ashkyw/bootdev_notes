@@ -67,3 +67,55 @@ Think of it as a simple question-and-answer system.
 There are other protocols for communicating over the internet, but HTTTP is the most popular and is _particularly great for websites & web applications._ Each time you visit a website, your browser is making an HTTP request to that website's server. The server responds with all the text, images, & styling information that your browser needs to render.
 
 ![HTTP powers websites](https://github.com/ashkyw/bootdev_notes/blob/main/pictures/http%20powers.svg)
+
+#HTTP URLs
+A URL, or [Uniform Resource Locator](https://developer.mozilla.org/en-US/docs/Learn/Common_questions/What_is_a_URL), is the address of another computer or "server" on the internet. Part of the URL specifies _where to reach_ the server, & part of si tells the server _what information we want_.
+
+Put simply, a URL represents a _piece of information on some computer somewhere_. We can get access to it by making a _request_, & reading the _response_ that the server replies with.
+
+## Assignment
+Fix the code so that the call to `get_data` function uses the provided `issue_url`.
+```py
+import random
+from typing import TypedDict
+
+from pyodide.http import pyfetch
+
+class Issue(TypedDict):
+    title: str
+
+async def main() -> None:
+    test_url = "http://why.wont.it.fetch"
+    issue_url = "https://api.boot.dev/v1/courses_rest_api/learn-http/issues"
+
+    issues = await get_data(issue_url)
+
+    log_issues(issues)
+
+# don't touch below this line
+
+def generate_key() -> str:
+    characters = "ABCDEF0123456789"
+    result = ""
+    for _ in range(16):
+        result += characters[random.randint(0, len(characters) - 1)]
+    return result
+
+async def get_data(url: str) -> list[Issue]:
+    api_key = generate_key()
+    response = await pyfetch(
+        url,
+        method="GET",
+        headers={
+            "X-API-Key": api_key,
+            "Content-Type": "application/json",
+        },
+    )
+    return await response.json()
+
+def log_issues(issues: list[Issue]) -> None:
+    for issue in issues:
+        print(issue["title"])
+
+await main()
+```
