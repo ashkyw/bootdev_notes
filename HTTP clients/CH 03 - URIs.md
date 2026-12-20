@@ -123,3 +123,80 @@ Whenever you connect to another computer over a network, you're connecting to a 
 The port component of a URL is often not visible when browsing normal sites on the internet, because 99% of the time you're using the default ports for the HTTP & HTTPS schemes: `80` & `443` respectively.
 
 Whenever you're not using a default port, you need to specify it in the URL. For example, `8080` is often used by web devs when they're running their server in "test mode" on their own machines.
+
+# URL Paths
+On static sites (like blogs or documentation sites) a URL's path mirrors the server's file system hierarchy.
+
+For example, if the website `https://exampleblog.com` had a static web server running in its `/home` directory, then a request to  `https://exampleblog.com/site/index.html` would probably return the file located at `/home/site/index.html`.
+
+_But technically this is just a convention. The server could be configured to return any file or data given that path_.
+
+### It's Not Always That Simple
+Paths in URLs are essentially just another type of parameter that can be passed to the server when making a request. For dynamic sites & web applications, the path is often used to denote a specific resource or endpoint.
+
+## Assignment
+The jello server uses URL paths to denote different "resources". For example,
+ * `/issues`
+ * `/projects`
+
+The entire server is hosted at the path `/v1/courses_rest_api/learn-http`, so all requests _must_ be prefixed with that path.
+
+Update the URL in the code to fetch "project" data by using the `/v1/courses_rest_api/learn-http/projects` path
+```py
+url = "https://api.boot.dev/v1/courses_rest_api/learn-http/projects"
+
+# don't touch below this line
+
+import random
+from typing import TypedDict
+
+from pyodide.http import pyfetch
+
+class Project(TypedDict):
+    title: str
+    completed: bool
+
+async def main() -> None:
+    api_key = generate_key()
+    response = await pyfetch(
+        url,
+        method="GET",
+        headers={
+            "X-API-Key": api_key,
+            "Content-Type": "application/json",
+        },
+    )
+
+    response_data = await response.json()
+
+    log_projects(response_data)
+
+def generate_key() -> str:
+    characters = "ABCDEF0123456789"
+    result = ""
+    for _ in range(16):
+        result += characters[random.randint(0, len(characters) - 1)]
+    return result
+
+def log_projects(projects: list[Project]) -> None:
+    for project in projects:
+        print(
+            "Project: "
+            f"{project.get('title', '')}, Completed: {project.get('completed', '')}"
+        )
+
+await main()
+```
+# Query Parameters
+Query parameters in a URL are _not_ always present. In the context of websites, query parameters are often used for marketing analytics or for changing a variable on the web page. With website URLs, query parameters _rarely_ change _which_ page you're viewing, though they often will change the page's _contents_.
+
+That said, query parameters can be used for anything the server chooses to use them for, just like the URL's path.
+
+### How Google Uses Query Parameters
+ 1. Open a new tab & got to [https://google.com](https://google.com).
+ 2. Search for the term "hello world"
+ 3. Take a look at you current URL. It should start with `https://www.google.com/search?q=hello+world`
+ 4. Change the URL to say `https://www.google.com/search?q=hello+universe`
+ 5. Prees "enter"
+
+You should see new search results for the query "hello universe". Google chose to use query parameters to represent the value of your search query. It makes sense - each search result page is _essentially_ the same page as far as HTML structure & CSS styling are concerned - it's just showing you different results based on the search query.
