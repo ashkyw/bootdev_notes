@@ -115,3 +115,11 @@ Complete the `get_mailto_link_for_email` function.
 def get_mailto_link_for_email(email: str) -> str:
     return f"mailto:{email}"
 ```
+# URL Ports
+The port in a URL is a virtual point where network connections are made. Ports are managed by a computer's operating system & are numbered from `0` to `65,535` (_Though port `0` is reserved for the system API_).
+
+Whenever you connect to another computer over a network, you're connecting to a specific port on that computer, which is listened to by a program on that computer. A port can only be used by one program at a time, which is why there are so many possible ports.
+
+The port component of a URL is often not visible when browsing normal sites on the internet, because 99% of the time you're using the default ports for the HTTP & HTTPS schemes: `80` & `443` respectively.
+
+Whenever you're not using a default port, you need to specify it in the URL. For example, `8080` is often used by web devs when they're running their server in "test mode" on their own machines.
