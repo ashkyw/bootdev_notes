@@ -71,5 +71,47 @@ def parse_url(url_string: str) -> UrlParts:
         "search": parsed.query,
         "hash": parsed.fragment,
     }
+```
+# Further Dissecting a URL
+There are 8 main parts to a URL, though not all the sections are always present. Each piece plays a role in helping clients locate the resources they're looking for.
 
+![URL breakdown](https://github.com/ashkyw/bootdev_notes/blob/main/pictures/url%20breakdown.png)
+
+| Part | Required|
+|-|-|
+| Protocol | Yes |
+| Username | No |
+| Password | No |
+| Domain | Yes |
+| Port | No (defaults to 80 or 443) |
+| Path | No (defaults to /) |
+| Query | No |
+| Fragment | No |
+
+### Don't Memorize
+Because names for the different sections are not always present, it can be hard to keep things straight
+
+Don't worry about memorizing this stuff. You can look it up later if you need it.
+
+# The Protocol
+The "protocol" (also referred to as the "scheme") is the first component of a URL. It defines the rules by which the data being communicated is displayed, encoded or formatted.
+
+Some examples of different URL protocols:
+ * http
+ * ftp
+ * mailto
+ * https
+
+For example:
+ * `http://example.com`
+ * `mailto:noreply@jello.app`
+
+### Not All Schemes Require a "//"
+The "http" in a URL is always followed by `://`. All URLs have the colon, but the `//` part is only included for schemes that have an [authority component]((https://www.rfc-editor.org/rfc/rfc3986#section-3.2)). As you can see above, the `mailto` scheme doesn't use an authority component, so it doesn't require the slashes.
+
+## Assignment
+Complete the `get_mailto_link_for_email` function.
+```py
+def get_mailto_link_for_email(email: str) -> str:
+    return f"mailto:{email}"
 ```
