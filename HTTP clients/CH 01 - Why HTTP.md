@@ -68,7 +68,7 @@ There are other protocols for communicating over the internet, but HTTTP is the 
 
 ![HTTP powers websites](https://github.com/ashkyw/bootdev_notes/blob/main/pictures/http%20powers.svg)
 
-#HTTP URLs
+# HTTP URLs
 A URL, or [Uniform Resource Locator](https://developer.mozilla.org/en-US/docs/Learn/Common_questions/What_is_a_URL), is the address of another computer or "server" on the internet. Part of the URL specifies _where to reach_ the server, & part of si tells the server _what information we want_.
 
 Put simply, a URL represents a _piece of information on some computer somewhere_. We can get access to it by making a _request_, & reading the _response_ that the server replies with.
@@ -119,3 +119,96 @@ def log_issues(issues: list[Issue]) -> None:
 
 await main()
 ```
+# Using URLs in HTTP
+The `http://` at the beginning of a website URL specifies that the `http` protocol will be used for communication.
+
+Other communication protocols use URLs as well (hence, "Uniform Resource Locator"). That's why we need to be specific when we're making HTTP requests by prefixing the URL with `http://`
+
+# Pyfetch
+In this course we'll be using the `pyfetch` function from the `pyodide.http` module to make HTTP requests. We already used it in previous assignments.
+
+The `pyfetch` function is designed to work in WebAssembly environments & follows an API pattern similar to the browser's `fetch` API but adapted for Python.
+
+### Using Pyfetch
+```py
+response = await pyfetch(url, method="GET", headers=headers)
+response_data = await response.json()
+```
+
+We'll go in-depth on the various things happening in this standard `pyfetch` call later, but let's cover some basics for now:
+ * `response` is the data that comes back from the server
+ * `url` is the URL we are making a request to
+ * `method` specifies the HTTP method to use (GET, POST, etc.)
+ * `headers` is a dictionary containing HTTP headers to send with the request
+ * `await response.json()` converts the JSON response data from the server into a Python object
+
+## Assignment
+Fix the bug. We're not waiting for the response to come back before continuing the code. We call `.json` on a coroutine instead.
+```py
+import random
+from typing import TypedDict
+
+from pyodide.http import pyfetch
+
+class Issue(TypedDict):
+    title: str
+
+async def main() -> None:
+    url = get_url()
+    headers = get_headers()
+
+    response = await pyfetch(url, method="GET", headers=headers)
+    response_data = await response.json()
+
+    log_issues(response_data)
+
+# don't touch below this line
+
+def generate_key() -> str:
+    characters = "ABCDEF0123456789"
+    result = ""
+    for _ in range(16):
+        result += characters[random.randint(0, len(characters) - 1)]
+    return result
+
+def get_headers() -> dict[str, str]:
+    api_key = generate_key()
+    return {
+        "X-API-Key": api_key,
+        "Content-Type": "application/json",
+    }
+
+def get_url() -> str:
+    return "https://api.boot.dev/v1/courses_rest_api/learn-http/issues"
+
+def log_issues(issues: list[Issue]) -> None:
+    for issue in issues:
+        print(issue["title"])
+
+await main()
+```
+# Web Clients
+As we've discussed, a web client is a device making requests to a web server. 
+
+A client can be any type of device but is often something users physically interact with. For example:
+ * A desktop computer
+ * A mobile phone
+ * A tablet
+
+In a website or web application, we call the user's device the "front-end".
+
+A front-end client makes requests to a back-end server.
+
+# Web Servers
+Up to this point, most of the data we've worked with in our code has simply been generated & stored locally in variables.
+
+While you'll always use variables to store & manipulate data while a program is running, most websites & apps use a web server to store, sort, & serve that data so that it sticks around for longer than a single session, & can be accessed by multiple devices.
+
+### Listening & Serving Data
+Similar to how a server at a restaurant brings your food to the table, a web server serves web resources, such as web pages, images & other data. The server is turned on & "listening" for inbound requests constantly so that the secon it receives a new request, it can send an appropriate response.
+
+### The Server is the Back-end
+While the "front-end" of a website or web application is the device the user interacts with, the "back-end" is the server that keeps all the data housed in a central location.
+
+### A Server is just a computer
+"Server" is just the name we give to a computer that is taking on the role of serving data across a network connection. A good server is turned on & available 24/7. While you laptop _can_ be used as a server, it makes more sense to use a computer in a data center that's designed to be running constantly.
