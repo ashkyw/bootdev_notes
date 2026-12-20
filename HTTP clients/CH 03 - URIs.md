@@ -46,5 +46,30 @@ You'll need to use the `urlparse` function & extract the following components:
 
 If any component is `None`, return an empty string for that component.
 ```py
+from typing import TypedDict
+from urllib.parse import urlparse
+
+class UrlParts(TypedDict):
+    protocol: str
+    username: str
+    password: str
+    hostname: str
+    port: int | str
+    pathname: str
+    search: str
+    hash: str
+
+def parse_url(url_string: str) -> UrlParts:
+    parsed = urlparse(url_string)
+    return {
+        "protocol": parsed.scheme,
+        "username": parsed.username or "",
+        "password": parsed.password or "",
+        "hostname": parsed.hostname or "",
+        "port": parsed.port or "",
+        "pathname": parsed.path,
+        "search": parsed.query,
+        "hash": parsed.fragment,
+    }
 
 ```
