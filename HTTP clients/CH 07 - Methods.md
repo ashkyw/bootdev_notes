@@ -28,5 +28,48 @@ await pyfetch(
 ## Assignment
 Complete the `get_users` function
 ```py
+import random
+from typing import TypedDict
 
+from pyodide.http import pyfetch
+
+class UserProfile(TypedDict):
+    name: str
+
+class User(TypedDict):
+    role: str
+    experience: int
+    remote: bool
+    user: UserProfile
+
+async def get_users(url: str, api_key: str) -> list[User]:
+    response = await pyfetch(
+        url,
+        method="GET",
+        headers={
+            "X-API-Key": api_key,
+        },
+    )
+    return await response.json()
+
+# Don't touch below this line
+
+def generate_key() -> str:
+    characters = "ABCDEF0123456789"
+    result = ""
+    for _ in range(16):
+        result += characters[random.randint(0, len(characters) - 1)]
+    return result
+
+def log_users(users: list[User]) -> None:
+    for user in users:
+        print(
+            f"User name: {user['user']['name']}, Role: {user['role']}, "
+            f"experience: {user['experience']}, Remote: {user['remote']}"
+        )
+
+generated_key = generate_key()
+url = "https://api.boot.dev/v1/courses_rest_api/learn-http/users"
+users = await get_users(url, generated_key)
+log_users(users)
 ```
