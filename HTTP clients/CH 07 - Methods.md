@@ -92,7 +92,7 @@ The 4 most common HTTP methods map nicely to the CRUD actions
 | PUT | Update |
 | DELETE | Delete |
 
->[!TEST]
+>[!NOTE]
 >These mappings follow convention, not law. Some APIs may use `POST` for updating & creating, some might just skip `DELETE`
 
 
