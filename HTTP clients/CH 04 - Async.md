@@ -120,3 +120,99 @@ async def update_task_status(
         return f"Task {task_id} is still in progress and cannot be completed."
     return f"Task {task_id} status updated to {current_status}."
 ```
+# Why are Coroutines Useful?
+Coroutines are Python's answer to **slow I/O**. When a coroutine hits a wall - network, disk, database - the **event loop** can switch to something else, so the rest of your code keeps running.
+
+Typical I/O you'll `await`:
+    * HTTP calls (`pyfetch`)
+    * File or database reads/writes
+    * External devices or browser APIs.
+```py
+from pyodide.http import pyfetch
+
+resp = await pyfetch("/api/boards")
+data = await resp.json()
+```
+Coroutines help us perform I/O without forcing our entire program to freeze up while we wait for a response.
+
+# Using Coroutines
+We've used the `await` keyword a few times in this course. Now it's time to understand what's happening under the hood.
+
+`await` pauses the _current_ coroutine until the awaited coroutine (or other awaitable) finishes & _returns a value_. It lets Python switch to other work instead of blocking.
+
+### When to Use await
+You can only use the `await` keyword:
+    1. Inside an `async def` function.
+    2. At top-level in Pyodide (the browser's event loop is already running)
+
+## Assignment
+Call `update_task_status` with inputs:
+    * `task_id` = `T123`
+    * `current_status` = `In Progress`
+    * `is_completed` = `True`
+
+Then `await` the returned coroutine & save the returned value in a variable called `message` which will be logged to the console.
+```py
+from tasks import update_task_status
+
+async def main() -> None:
+    coroutine = update_task_status("T123", "In Progress", True)
+    message = await coroutine
+    
+    # Don't touch below this line
+    
+    print(message)
+
+await main()
+```
+# Creating Coroutines
+While the `await` keyword is used to _wait_ for a coroutine to complete, the `async` keyword is used to _create_ a coroutine function. When we call an async function, it returns a coroutine object that can later be awaited.
+
+```py
+async def get_issue_data() -> list[issue]:
+    resp = await pyfetch(
+        "https://api.boot.dev/v1/courses_rest_api/learn-http/issues",
+        headers = get_headers(),
+    )
+    return await resp.json()
+
+coroutine = get_issue_data() # returns immediately - nothing has executed yet
+result = await coroutine # now the coroutine runs & yields the data
+```
+1. `async def` **always** returns a coroutine object, even if there's no `await` inside
+2. The `await` keyword can only be used inside an `async` function or at top level in Pyodide
+3. A coroutine doesn't run until you `await` it or schedule it, e.g. with `asyncio.run()`
+
+## Assignment
+Fix the error with `get_issue_data` - it can't await the `pyfetch` call
+```py
+from typing import TypedDict
+
+from pyodide.http import pyfetch
+
+class Issue(TypedDict):
+    title: str
+
+async def get_issue_data() -> list[Issue]:
+    response = await pyfetch(
+        "https://api.boot.dev/v1/courses_rest_api/learn-http/issues",
+        method="GET",
+        headers=get_headers(),
+    )
+    return await response.json()
+
+# don't touch below this line
+
+async def main() -> None:
+    issues = await get_issue_data()
+    log_issues(issues)
+
+def get_headers() -> dict[str, str]:
+    return {"X-API-Key": "Testing", "Content-Type": "application/json"}
+
+def log_issues(issues: list[Issue]) -> None:
+    for issue in issues:
+        print(issue["title"])
+
+await main()
+```
