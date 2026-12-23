@@ -213,3 +213,246 @@ The `Status Code` of an HTTP _response_ tells the client whether or not the serv
 
 ### Don't Memorize.
 It's good to know the basics like "2XX is good", "4XX is a client error", & "5XX is a server error". But don't memorize all the status codes, they're easy to [look up](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)
+
+# Status Code Property
+The response object from pyfetch has a `.status` property that contains the status code of the response. 
+
+## Assignment
+Update the `get_user_code` function to return the status code of the response. 
+```py
+import random
+
+from pyodide.http import pyfetch
+
+async def get_user_code(url: str, api_key: str) -> int:
+    response = await pyfetch(
+        url,
+        method="GET",
+        headers={
+            "X-API-Key": api_key,
+        },
+    )
+    return response.status
+
+# Don't touch below this line
+
+def generate_key() -> str:
+    characters = "ABCDEF0123456789"
+    result = ""
+    for _ in range(16):
+        result += characters[random.randint(0, len(characters) - 1)]
+    return result
+
+generated_key = generate_key()
+
+invalid_id = "invalid-id"
+code_first = await get_user_code(
+    f"https://api.boot.dev/v1/courses_rest_api/learn-http/users/{invalid_id}",
+    generated_key,
+)
+print(f"id: {invalid_id}, status code: {code_first}")
+
+valid_id = "0194fdc2-fa2f-4cc0-81d3-ff12045b73c8"
+code_second = await get_user_code(
+    f"https://api.boot.dev/v1/courses_rest_api/learn-http/users/{valid_id}",
+    generated_key,
+)
+print(f"id: {valid_id}, status code: {code_second}")
+```
+# PUT
+The HTTP [`PUT`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/PUT) method creates or ,_more commonly, updates_, a representation of the target resource with the contents of the requests `body`. In short, it updates a resource's properties.
+```py
+await pyfetch(
+    url,
+    method="PUT",
+    headers={
+        "Content-Type": "application/json",
+    },
+    body=json.dumps(data),
+)
+```
+### POST vs PUT
+While `POST` & `PUT` are both used for creating resources, `PUT` is more common for updates & is [idempotent](https://developer.mozilla.org/en-US/docs/Glossary/Idempotent), meaning making the same request multiple times leaves the server in the same state as making it once. For example:
+```
+POST /users/bob (create bob user)
+POST /users/bob (create duplicate bob user)
+POST /users/bob (create duplicate bob user)
+```
+
+```
+PUT /users/bob (create bob user if it doesn't exist)
+PUT /users/bob (update bob user with the same data)
+PUT /users/bob (update bob user with the same data)
+```
+## Assignment
+Complete the `update_user` & `get_user_by_id` functions.
+For each pyfetch request:
+ * Set the `method` to match the `CRUD` action being performed
+ * Add `Content-Type` & `X-API-Key` headers
+ * Return the JSON using `await response.json()`
+
+Encode `update_user` user data in the `body` with `json.dumps()`
+```py
+import json
+import random
+from typing import TypedDict
+
+from pyodide.http import pyfetch
+
+class UserProfile(TypedDict):
+    name: str
+    location: str
+    age: int
+
+class User(TypedDict):
+    role: str
+    experience: int
+    remote: bool
+    user: UserProfile
+
+async def update_user(base_url: str, user_id: str, data: User, api_key: str) -> User:
+    full_url = f"{base_url}/{user_id}"
+    response = await pyfetch(
+        full_url,
+        method="PUT",
+        headers={
+            "X-API-Key": api_key,
+            "Content-Type": "application/json",
+        },
+        body=json.dumps(data),
+    )
+    return await response.json()
+
+async def get_user_by_id(base_url: str, user_id: str, api_key: str) -> User:
+    full_url = f"{base_url}/{user_id}"
+    response = await pyfetch(
+        full_url,
+        method="GET",
+        headers={
+            "X-API-Key": api_key,
+            "Content-Type": "application/json",
+        },
+    )
+    return await response.json()
+
+# don't touch below this line
+
+def generate_key() -> str:
+    characters = "ABCDEF0123456789"
+    result = ""
+    for _ in range(16):
+        result += characters[random.randint(0, len(characters) - 1)]
+    return result
+
+user_id = "2f8282cb-e2f9-496f-b144-c0aa4ced56db"
+generated_key = generate_key()
+base_url = "https://api.boot.dev/v1/courses_rest_api/learn-http/users"
+
+def log_user(user: User) -> None:
+    print(
+        f"User name: {user['user']['name']}, Role: {user['role']}, "
+        f"experience: {user['experience']}, Remote: {user['remote']}"
+    )
+
+user_data = await get_user_by_id(base_url, user_id, generated_key)
+log_user(user_data)
+
+print(f"Updating user with id: {user_id}")
+user_data["experience"] = 2
+user_data["role"] = "Junior Developer"
+user_data["remote"] = True
+user_data["user"]["name"] = "Dan"
+updated_user = await update_user(base_url, user_id, user_data, generated_key)
+log_user(updated_user)
+```
+# PATCH vs. PUT
+You may encounter the [PATCH]() method from time to time. It's frankly not used very often. It's meant to partially modify a resource, whereas `PUT` is meant to _completely replace_ a resource.
+
+`PATCH` is not as popular as `PUT`, & many servers, even if they allow partial updates, just use `PUT`.
+
+# DELETE
+The `DELETE` method does exactly what you expect: it deletes a specified resource.
+
+Example:
+```py
+# This deletes the location with ID: 52fdfc07-2182-454f-963f-5f0f9a621d72
+url = "https://api.boot.dev/v1/courses_rest_api/learn-http/locations/52fdfc07-2182-454f-963f-5f0f9a621d72"
+
+await pyfetch(
+    url,
+    method="DELETE",
+    headers={
+        "X-API-Key": api_key,
+    },
+)
+```
+## Assignment
+Complete the `delete_user` function
+```py
+import random
+from typing import TypedDict
+
+from pyodide.http import pyfetch
+
+class UserProfile(TypedDict):
+    name: str
+
+class User(TypedDict):
+    role: str
+    experience: int
+    remote: bool
+    user: UserProfile
+
+async def delete_user(base_url: str, user_id: str, api_key: str) -> None:
+    full_url = f"{base_url}/{user_id}"
+    await pyfetch(
+        full_url,
+        method="DELETE",
+        headers={
+            "X-API-Key": api_key,
+        },
+    )
+
+# don't touch below this line
+
+def generate_key() -> str:
+    characters = "ABCDEF0123456789"
+    result = ""
+    for _ in range(16):
+        result += characters[random.randint(0, len(characters) - 1)]
+    return result
+
+user_id = "0194fdc2-fa2f-4cc0-81d3-ff12045b73c8"
+generated_key = generate_key()
+url = "https://api.boot.dev/v1/courses_rest_api/learn-http/users"
+
+async def get_users(url: str, api_key: str) -> list[User]:
+    response = await pyfetch(
+        url,
+        method="GET",
+        headers={
+            "X-API-Key": api_key,
+        },
+    )
+    return await response.json()
+
+def log_users(users: list[User]) -> None:
+    print("Logging user records:")
+    for user in users:
+        print(
+            f"User name: {user['user']['name']}, Role: {user['role']}, "
+            f"experience: {user['experience']}, Remote: {user['remote']}"
+        )
+
+users = await get_users(url, generated_key)
+log_users(users)
+print("---")
+
+await delete_user(url, user_id, generated_key)
+print(f"Deleted user with id: {user_id}")
+print("---")
+
+new_users = await get_users(url, generated_key)
+log_users(new_users)
+print("---")
+```
