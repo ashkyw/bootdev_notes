@@ -203,3 +203,13 @@ user_data_second = await get_users(url, generated_key)
 log_users(user_data_second)
 print("---")
 ```
+# Status Codes
+The `Status Code` of an HTTP _response_ tells the client whether or not the server was able to fulfill the request. Status code are 3-digit numbers that are grouped into categories:
+ * `100-199`: Informational Responses. These are very rare.
+ * `200-299`: Successful responses.
+ * `300-399`: Redirection messages. These are typically invisible because the browser or HTTP client will automatically do the redirect
+ * `400-499`: Client errors. You'll see these often. Especially when trying to debug a client application
+ * `500-599`: Server errors. You'll see these sometimes, usually only if there is a bug on the server.
+
+### Don't Memorize.
+It's good to know the basics like "2XX is good", "4XX is a client error", & "5XX is a server error". But don't memorize all the status codes, they're easy to [look up](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)
