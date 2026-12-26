@@ -117,5 +117,140 @@ A URL's query parameters appear next in the URL structure but are _not_ always p
 ## Assignment
 Update the `get_users` function's `full_url` with a _query parameter_ that will sort the users records by `experience`
 ```py
+import random
+from typing import TypedDict
 
+from pyodide.http import pyfetch
+
+class UserProfile(TypedDict):
+    name: str
+
+class User(TypedDict):
+    experience: int
+    user: UserProfile
+
+async def get_users(url: str, api_key: str) -> list[User]:
+    full_url = f"{url}?sort=experience"
+    response = await pyfetch(
+        full_url,
+        method="GET",
+        headers={
+            "X-API-Key": api_key,
+        },
+    )
+    return await response.json()
+
+# don't touch below this line
+
+def generate_key() -> str:
+    characters = "ABCDEF0123456789"
+    result = ""
+    for _ in range(16):
+        result += characters[random.randint(0, len(characters) - 1)]
+    return result
+
+base_url = "https://api.boot.dev/v1/courses_rest_api/learn-http/users"
+
+api_key = generate_key()
+
+users = await get_users(base_url, api_key)
+for user in users:
+    print(
+        f"got user with name: {user['user']['name']}, "
+        f"and experience: {user['experience']}"
+    )
+```
+# The Documentation of an HTTP Server
+You may be wondering:
+> How the heck am I supposed to memorize how all these different servers work???
+
+The good news is that _you don't need to!_ When you work with a backend server, it's the responsibility of that server's devs to provide you with instructions, or _documentation_ that explains how to interact with it. For example, the documentation should tell you:
+ * The domain of the server
+ * The resources you can interact with (HTTP paths)
+ * The supported query parameters
+ * The supported HTTP methods
+ * Anything else you'll need to know to work with the server
+
+### The Server is the Captain Now
+The server has _complete control_ over how the path in a URL is interpreted & used in a request. The same goes for query parameters. While there are a lot of strong _conventions_ around how servers _should_ interpret paths & query parameters, the server can do whatever it wants. That's why you need docs.
+
+# Multiple Query Parameters
+Query Parameters are `key/value` pairs - that means there can be multiple pairs!
+```
+http://example.com?firstName=lane&lastName=wagner
+```
+In the example above:
+* `firstName` = `lane`
+* `lastName` = `wagner`
+
+The `?` separates the query parameters from the rest of the URL. The `&` is then used to separate each _additional pair_ of query parameters after that.
+
+## Assignment
+Complete the `fetch_tasks` function. To should add two query parameters to the URL passed to `get_issues`:
+ * `sort`
+ * `limit`
+
+ 1. Sort by the `estimate` property
+ 2. Set the `limit` based on the `availability`
+    * `Low` = 1 issue
+    * `Medium`= 3 issues
+    * `High` = 5 issues
+```py
+import random
+from typing import TypedDict
+
+from pyodide.http import pyfetch
+
+class Issue(TypedDict):
+    title: str
+    estimate: int
+
+async def fetch_tasks(base_url: str, availability: str) -> list[Issue]:
+    amount_of_issues = {
+        "Low": 1,
+        "Medium": 3,
+        "High": 5,
+    }
+
+    full_url = f"{base_url}?sort=estimate&limit={amount_of_issues[availability]}"
+    return await get_issues(full_url, api_key)
+
+# don't touch below this line
+
+def generate_key() -> str:
+    characters = "ABCDEF0123456789"
+    result = ""
+    for _ in range(16):
+        result += characters[random.randint(0, len(characters) - 1)]
+    return result
+
+async def get_issues(url: str, api_key: str) -> list[Issue]:
+    response = await pyfetch(
+        url,
+        method="GET",
+        headers={
+            "X-API-Key": api_key,
+        },
+    )
+    return await response.json()
+
+url = "https://api.boot.dev/v1/courses_rest_api/learn-http/issues"
+api_key = generate_key()
+
+low_issues = await fetch_tasks(url, "Low")
+print("Getting issues for low availability user...")
+for issue in low_issues:
+    print(f"Issue: {issue['title']} - estimate: {issue['estimate']}")
+print("---")
+
+medium_issues = await fetch_tasks(url, "Medium")
+print("Getting issues for medium availability user...")
+for issue in medium_issues:
+    print(f"Issue: {issue['title']} - estimate: {issue['estimate']}")
+print("---")
+
+print("Getting issues for high availability user...")
+high_issues = await fetch_tasks(url, "High")
+for issue in high_issues:
+    print(f"Issue: {issue['title']} - estimate: {issue['estimate']}")
 ```
